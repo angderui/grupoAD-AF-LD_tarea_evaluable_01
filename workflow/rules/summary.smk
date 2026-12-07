@@ -1,8 +1,13 @@
 rule summary_metrics:
     input:
-        full="results/full/deseq2/results.tsv",
-        subsets=expand(
+        full_results="results/full/deseq2/results.tsv", 
+        full_de="results/full/deseq2/de_genes.tsv",
+        subset_results=expand(
             "results/{subset}/deseq2/results.tsv",
+            subset=SUBSETS
+        ),
+        subset_de=expand(
+            "results/{subset}/deseq2/de_genes.tsv",
             subset=SUBSETS
         ),
     output:
@@ -11,8 +16,5 @@ rule summary_metrics:
         "logs/summary/metrics.log",
     conda:
         "../envs/python.yaml"
-    params:
-        alpha=config["deseq2"]["alpha"],
-        lfc_threshold=config["deseq2"]["lfc_threshold"],
     script:
         "../scripts/compute_metrics.py"
