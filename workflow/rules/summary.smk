@@ -18,3 +18,18 @@ rule summary_metrics:
         "../envs/python.yaml"
     script:
         "../scripts/compute_metrics.py"
+
+rule plot_metrics:
+    input:
+        "results/summary/metrics.tsv",
+    output:
+        "results/summary/metrics.png",
+    log:
+        "logs/summary/plot_metrics.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        alpha=config["deseq2"]["alpha"],
+        sensitivity_lines=config["metrics"]["sensitivity_lines"],
+    script:
+        "../scripts/plot_metrics.py"
