@@ -28,8 +28,5 @@ rule plot_metrics:
         "logs/summary/plot_metrics.log",
     conda:
         "../envs/python.yaml"
-    params:
-        alpha=config["deseq2"]["alpha"],
-        sensitivity_lines=config["metrics"]["sensitivity_lines"],
     script:
         "../scripts/plot_metrics.py"
