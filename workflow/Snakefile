@@ -22,9 +22,10 @@ rule all:
             subset=ENRICH_SUBSETS,
             library=LIBRARIES,
             direction=DIRECTIONS,
-        )
+        ),
 
         # Block C
+        "results/summary/n_de.tsv",
 
         # Block D
 

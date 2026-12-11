@@ -8,6 +8,8 @@ SEEDS = config["subsampling"]["seeds"]
 
 # One analysis per (size, seed) pair, plus the full cohort
 SUBSETS = [f"n{n}_s{seed}" for n in SIZES for seed in SEEDS]
+SUBSAMPLE_N = [n for n in SIZES for seed in SEEDS]
+SUBSAMPLE_SEED = [seed for n in SIZES for seed in SEEDS]
 ALL_SUBSETS = ["full"] + SUBSETS
 
 LIBRARIES = list(config["enrichment"]["libraries"])
