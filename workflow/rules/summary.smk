@@ -19,6 +19,18 @@ rule summary_metrics:
     script:
         "../scripts/compute_metrics.py"
 
+rule plot_metrics:
+    input:
+        "results/summary/metrics.tsv",
+    output:
+        "results/summary/metrics.png",
+    log:
+        "logs/summary/plot_metrics.log",
+    conda:
+        "../envs/python.yaml"
+    script:
+        "../scripts/plot_metrics.py"
+
 rule aggregate_n_de:
     input:
         de=expand("results/{subset}/deseq2/de_genes.tsv", subset=SUBSETS),
