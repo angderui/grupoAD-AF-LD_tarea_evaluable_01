@@ -7,7 +7,7 @@ design:
   test: "Primary_Solid_Tumor"
   reference: "Solid_Tissue_Normal"
   covariates: ["plate"]
-  min_residual_df: 3           #arreglar problema de subsets pequeños, lo que viene indicado en la tarea
+  min_residual_df: 3           # minimum residual df (degrees of freedom) required for the design matrix (otherwise, the covariate is dropped)
 
 filter:
   min_count: 10                # >= min_count reads in >= (smallest group size) samples
@@ -24,7 +24,6 @@ enrichment:
   libraries:                   # short name -> Enrichr library
     go_bp: "GO_Biological_Process_2023"
     reactome: "Reactome_2022"
-  subsets: ["full", "n3_s1"]            # sobre qué muestras se hace enriquecimiento, según lo que ponga el pdf. n3_s1 indica size 3 seed 1
+  subsets: ["full", "n3_s1", "n10_s1"]            
   top_terms: 10
 
-# TODO: poner todos los subsets a analizar de la forma subsets: ["full", "n3_s1"]
