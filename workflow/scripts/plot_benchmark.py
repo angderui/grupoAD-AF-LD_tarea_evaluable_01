@@ -14,7 +14,7 @@ sys.stdout = log_fh
 sys.stderr = log_fh
 
 # Read input and output
-benchmark_paths = list(snakemake.input[0])
+benchmark_paths = list(snakemake.input)
 plot_out = snakemake.output[0]
 
 def parse_subset(path):
