@@ -25,10 +25,10 @@ rule all:
         ),
 
         # Block C: subsampling outputs andd aggregated DE counts
-        #expand("results/{subset}/deseq2/results.tsv", subset=SUBSETS),
-        #expand("results/{subset}/deseq2/de_genes.tsv", subset=SUBSETS),
+        expand("results/{subset}/deseq2/results.tsv", subset=SUBSETS),
+        expand("results/{subset}/deseq2/de_genes.tsv", subset=SUBSETS),
 
-        "results/summary/n_de.tsv",
+        "results/summary/n_de.tsv", 
 
         # Block D: metrics, metrics plot and DESeq2 runtime benchmark plot
         #"results/summary/metrics.tsv",
