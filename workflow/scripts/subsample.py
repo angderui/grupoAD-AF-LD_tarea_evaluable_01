@@ -19,8 +19,8 @@ print("Submuestra con n =", n, "por grupo y semilla", semilla)
 
 muestras = pd.read_csv(snakemake.input[0], sep="\t")
 
-tumores = list(muestras.loc[muestras[col_condicion] == nivel_test, "sample"])
-normales = list(muestras.loc[muestras[col_condicion] == nivel_ref, "sample"])
+tumores = list(muestras.loc[muestras[col_condicion] == nivel_test, "sample_id"])
+normales = list(muestras.loc[muestras[col_condicion] == nivel_ref, "sample_id"])
 print("Disponibles:", len(tumores), nivel_test, "y", len(normales), nivel_ref)
 
 if n > len(tumores) or n > len(normales):
@@ -31,7 +31,7 @@ generador = np.random.default_rng(semilla)
 elegidos_tumor = list(generador.choice(tumores, size=n, replace=False))
 elegidos_normal = list(generador.choice(normales, size=n, replace=False))
 
-submuestra = muestras[muestras["sample"].isin(elegidos_tumor + elegidos_normal)]
+submuestra = muestras[muestras["sample_id"].isin(elegidos_tumor + elegidos_normal)]
 
 print("\nMuestras elegidas:")
 print(submuestra.to_string(index=False))
