@@ -1,2 +1,2 @@
 software-deployment-method: conda
-cores: 1
+cores: 4
