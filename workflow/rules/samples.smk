@@ -12,3 +12,21 @@ rule prepare_full:
         condition_column=config["design"]["condition_column"],
     script:
         "../scripts/prepare_samples.py"
+
+
+rule subsample:
+    input:
+        "results/full/samples.tsv",
+    output:
+        "results/n{n}_s{seed}/samples.tsv",
+    log:
+        "logs/n{n}_s{seed}/subsample.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        condition_column=config["design"]["condition_column"],
+        test=config["design"]["test"],
+        reference=config["design"]["reference"],
+        covariates=config["design"]["covariates"],
+    script:
+        "../scripts/subsample.py"
