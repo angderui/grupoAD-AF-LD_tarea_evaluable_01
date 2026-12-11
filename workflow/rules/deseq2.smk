@@ -7,6 +7,8 @@ rule run_deseq2:
 
     log:
         "logs/{subset}/run_deseq2.log",
+    benchmark:
+        "benchmarks/{subset}/deseq2.tsv"
     conda:
         "../envs/pydeseq2.yaml"
     params:
