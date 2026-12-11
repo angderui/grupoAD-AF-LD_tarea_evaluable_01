@@ -31,9 +31,9 @@ rule all:
         "results/summary/n_de.tsv", 
 
         # Block D: metrics, metrics plot and DESeq2 runtime benchmark plot
-        #"results/summary/metrics.tsv",
-        #"results/summary/metrics.png",
-        #"results/summary/benchmark.png",
+        "results/summary/metrics.tsv",
+        "results/summary/metrics.png",
+        "results/summary/benchmark.png",
 
 
 include: "rules/samples.smk"
