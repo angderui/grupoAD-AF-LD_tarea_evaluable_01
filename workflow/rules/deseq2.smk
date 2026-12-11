@@ -4,6 +4,7 @@ rule run_deseq2:
         counts=config["data"]["counts"],
     output:
         results="results/{subset}/deseq2/results.tsv",
+
     log:
         "logs/{subset}/run_deseq2.log",
     conda:
@@ -34,3 +35,5 @@ rule filter_de_genes:
         lfc_threshold=config["deseq2"]["lfc_threshold"],
     script:
         "../scripts/filter_de_genes.py"
+
+

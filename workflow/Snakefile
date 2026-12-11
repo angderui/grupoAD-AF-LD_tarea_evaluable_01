@@ -22,11 +22,18 @@ rule all:
             subset=ENRICH_SUBSETS,
             library=LIBRARIES,
             direction=DIRECTIONS,
-        )
+        ),
 
-        # Block C
+        # Block C: subsampling outputs andd aggregated DE counts
+        expand("results/{subset}/deseq2/results.tsv", subset=SUBSETS),
+        expand("results/{subset}/deseq2/de_genes.tsv", subset=SUBSETS),
 
-        # Block D
+        "results/summary/n_de.tsv", 
+
+        # Block D: metrics, metrics plot and DESeq2 runtime benchmark plot
+        #"results/summary/metrics.tsv",
+        #"results/summary/metrics.png",
+        #"results/summary/benchmark.png",
 
 
 include: "rules/samples.smk"

@@ -133,3 +133,4 @@ res_df = res_df.sort_values(by="padj", na_position="last")
 
 res_df.to_csv(results_path, sep="\t", index=False)
 print(f"[INFO] Saved full DESeq2 results ({len(res_df)} genes) to: {results_path}")
+
