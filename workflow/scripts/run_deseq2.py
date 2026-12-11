@@ -134,23 +134,3 @@ res_df = res_df.sort_values(by="padj", na_position="last")
 res_df.to_csv(results_path, sep="\t", index=False)
 print(f"[INFO] Saved full DESeq2 results ({len(res_df)} genes) to: {results_path}")
 
-
-# PARA GENERAR DESIGN.TSV
-# Resumen del diseno usado en este analisis (lo junta la regla aggregate_n_de)
-n_test = int(group_sizes[test])
-n_ref = int(group_sizes[reference])
-
-if active_covariates:
-    motivo = f"Covariates incluidas ({', '.join(active_covariates)}): residual_df={approx_residual_df} >= {min_residual_df}"
-else:
-    motivo = f"Sin covariates (validas={valid_covariates}, residual_df={approx_residual_df} < {min_residual_df})"
-
-resumen = pd.DataFrame({
-    "subset": [subset_name],
-    "n_test": [n_test],
-    "n_reference": [n_ref],
-    "genes_tested": [len(counts_filtered_df)],
-    "design": [design_formula],
-    "reason": [motivo],
-})
-resumen.to_csv(snakemake.output.design, sep="\t", index=False)

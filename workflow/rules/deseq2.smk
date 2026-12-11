@@ -4,7 +4,6 @@ rule run_deseq2:
         counts=config["data"]["counts"],
     output:
         results="results/{subset}/deseq2/results.tsv",
-        design="results/{subset}/deseq2/design.tsv",
 
     log:
         "logs/{subset}/run_deseq2.log",

@@ -7,7 +7,6 @@ sys.stdout = log
 sys.stderr = log
 
 ficheros_de = list(snakemake.input.de)
-ficheros_diseno = list(snakemake.input.design)
 # n y seed de cada fichero, en el mismo orden (los prepara common.smk)
 tamanos = list(snakemake.params.n)
 semillas = list(snakemake.params.seed)
@@ -27,6 +26,3 @@ tabla = pd.DataFrame({"n": tamanos, "seed": semillas, "n_de": n_de})
 print(tabla.to_string(index=False))
 tabla.to_csv(snakemake.output.n_de, sep="\t", index=False)
 
-disenos = pd.concat(disenos)
-print(disenos.to_string(index=False))
-disenos.to_csv(snakemake.output.designs, sep="\t", index=False)
