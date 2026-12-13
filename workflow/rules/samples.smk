@@ -1,14 +1,16 @@
-rule prepare_full:
+rule prepare_samples:
     input:
         counts=config["data"]["counts"],
         metadata=config["data"]["metadata"],
     output:
-        "results/full/samples.tsv",
+        samples="results/{subset}/samples.tsv",
     log:
-        "logs/full/prepare_full.log",
+        "logs/{subset}/prepare_samples.log",
     conda:
         "../envs/python.yaml"
     params:
         condition_column=config["design"]["condition_column"],
+        test_cond=config["design"]["test"],
+        ref_cond=config["design"]["reference"],
     script:
         "../scripts/prepare_samples.py"
