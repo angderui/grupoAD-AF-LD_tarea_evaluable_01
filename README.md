@@ -104,7 +104,7 @@ El reparto de tareas entre los miembros del grupo es el siguiente:
 ### Ángela del Rocío De La Rosa Ruiz (@angderui) 
 - Estructura inicial del proyecto y conversión del análisis de la Tarea 02 en un flujo de Snakemake para la cohorte completa: `Snakefile`, `common.smk`, `deseq2.smk`, `enrichment.smk` y `plots.smk`, junto con sus scripts asociados (Bloque A y B).
 - Lógica de selección de covariable y grados de libertad residuales (`design.min_residual_df`) en el ajuste de expresión diferencial (Bloque C).
-- Secciones del informe (Bloque D): Materiales y métodos (datos, filtro de genes, diseño del modelo, decisión sobre `plate` y esquema de submuestreo), Resultados y Discusión sobre la expresión diferencial en la cohorte completa y en los submuestreos.
+- Secciones del informe (Bloque D): Introducción, Materiales y métodos (datos, filtro de genes, diseño del modelo, decisión sobre `plate` y esquema de submuestreo), Resultados y Discusión sobre la expresión diferencial en la cohorte completa y en los submuestreos.
 
 ### Lucía Domínguez García (@Lusipu) 
 - Generación de submuestras aleatorias y balanceadas por semilla: `prepare_samples` y su script asociado (Bloque C).
