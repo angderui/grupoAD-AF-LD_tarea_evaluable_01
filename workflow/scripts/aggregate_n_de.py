@@ -1,13 +1,13 @@
 import sys
-
 import pandas as pd
 
+# Redirect stdout and stderr to the Snakemake log file
 log = open(snakemake.log[0], "w")
 sys.stdout = log
 sys.stderr = log
 
 ficheros_de = list(snakemake.input.de)
-# n y seed de cada fichero, en el mismo orden (los prepara common.smk)
+# n and seed for each file, in the same order (prepared by common.smk)
 tamanos = list(snakemake.params.n)
 semillas = list(snakemake.params.seed)
 
