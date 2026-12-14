@@ -54,7 +54,7 @@ rule aggregate_n_de:
         "logs/summary/aggregate_n_de.log",
     conda:
         "../envs/python.yaml"
-    params: # esto viene en el common.smk
+    params:
         n=SUBSAMPLE_N,
         seed=SUBSAMPLE_SEED,
     script:
