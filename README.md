@@ -35,7 +35,7 @@ data/raw/metadata.csv.gz    # columnas site (tumor/normal) y plate (placa de sec
 ### 3. Crear y activar el entorno mínimo con Snakemake
 
 ```bash
-conda env create -p ./.venv -f environment.yml
+conda env create -p ./.venv -f environment.yaml
 conda activate ./.venv
 ```
 
